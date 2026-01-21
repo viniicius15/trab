@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Barbearia Antes & Depois • Premium</title>
+    <meta name="description" content="Experiência premium de barbearia: cortes clássicos e modernos, barba com toalha quente, pacotes executivos e atendimento personalizado. Agende agora.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root{
+        --bg:#0d0d0d;
+        --cream:#ead8b1;
+        --rust:#9a4c2f;
+        --accent:#c57a45;
+        --text:#f4efe6;
+        --muted:#b9a789;
+        --success:#1fa865;
+        --container:1200px;
+        --radius:14px;
+        --shadow:0 12px 30px rgba(0,0,0,.35);
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;
+        background:var(--bg);
+        color:var(--text);
+        font-family:Montserrat,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica,Arial,sans-serif;
+        line-height:1.6;
+      }
+      a{color:inherit;text-decoration:none}
+      .container{max-width:var(--container);margin:0 auto;padding:0 24px}
+      .btn{
+        display:inline-flex;align-items:center;gap:10px;
+        padding:14px 22px;border-radius:999px;font-weight:700;
+        background:linear-gradient(135deg,var(--rust),var(--accent));
+        color:#fff;box-shadow:var(--shadow);transition:transform .15s ease,filter .15s ease;
+      }
+      .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+      .btn.secondary{background:transparent;border:1px solid var(--rust);color:var(--cream)}
+      .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid #2a2a2a;border-radius:999px;color:var(--muted);background:#131313}
+      header{
+        position:sticky;top:0;z-index:50;background:rgba(13,13,13,.85);backdrop-filter:saturate(140%) blur(8px);
+        border-bottom:1px solid #1f1f1f;
+      }
+      .topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+      .brand{display:flex;align-items:center;gap:16px}
+      .brand img{width:56px;height:56px;object-fit:contain;border-radius:50%;background:#111;border:1px solid #2a2a2a}
+      .brand .name{font-family:"Playfair Display",serif;font-weight:700;font-size:22px;letter-spacing:.6px;color:var(--cream)}
+      nav{display:flex;gap:18px;align-items:center}
+      nav a{padding:10px 14px;border-radius:8px;color:var(--muted)}
+      nav a:hover{color:var(--cream);background:#151515}
+      .hero{
+        position:relative;overflow:hidden;
+        background:
+          radial-gradient(1200px 500px at 80% -100px, rgba(197,122,69,.25), transparent 60%),
+          radial-gradient(800px 400px at -200px 50%, rgba(154,76,47,.25), transparent 60%),
+          #0b0b0b;
+      }
+      .hero-wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;padding:64px 0}
+      .hero h1{font-family:"Playfair Display",serif;font-size:56px;line-height:1.05;margin:0 0 16px;color:var(--cream)}
+      .hero p{font-size:18px;color:var(--muted);margin:0 0 20px}
+      .hero-card{
+        border:1px solid #1f1f1f;border-radius:var(--radius);background:#111;padding:22px;display:flex;flex-direction:column;gap:14px;
+      }
+      .stats{display:flex;gap:18px;flex-wrap:wrap}
+      .stat{flex:1;min-width:160px;border:1px solid #1f1f1f;border-radius:12px;background:#121212;padding:16px}
+      .stat b{display:block;color:var(--cream);font-size:22px}
+      .stat span{color:var(--muted);font-size:13px}
+      .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+      .showcase{
+        align-self:center;border:1px solid #1f1f1f;border-radius:var(--radius);background:#121212;padding:18px;text-align:center;
+      }
+      .showcase img{width:220px;height:220px;object-fit:contain;border-radius:50%;background:#0e0e0e;border:1px solid #242424}
+      .badge{margin-top:12px;display:inline-block;font-family:"Playfair Display",serif;color:var(--cream)}
+      .section{padding:60px 0;border-top:1px solid #1a1a1a;background:#0e0e0e}
+      .section h2{font-family:"Playfair Display",serif;font-size:36px;color:var(--cream);margin:0 0 20px}
+      .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+      .card{border:1px solid #1f1f1f;border-radius:14px;background:#121212;padding:18px}
+      .card h3{margin:0 0 8px;color:#f0e8db}
+      .price{display:flex;align-items:center;gap:8px;color:#fff;font-weight:700}
+      .price .tag{background:linear-gradient(135deg,var(--rust),var(--accent));padding:6px 10px;border-radius:999px}
+      .list{display:grid;gap:10px;margin:12px 0 0;color:var(--muted)}
+      .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+      .shot{aspect-ratio:1/1;border-radius:12px;overflow:hidden;border:1px solid #1f1f1f;background:
+        linear-gradient(135deg,rgba(154,76,47,.25),rgba(197,122,69,.15)),url('assets/gallery-1.jpg') center/cover no-repeat}
+      .shot:nth-child(2){background:linear-gradient(135deg,rgba(154,76,47,.25),rgba(197,122,69,.15)),url('assets/gallery-2.jpg') center/cover no-repeat}
+      .shot:nth-child(3){background:linear-gradient(135deg,rgba(154,76,47,.25),rgba(197,122,69,.15)),url('assets/gallery-3.jpg') center/cover no-repeat}
+      .shot:nth-child(4){background:linear-gradient(135deg,rgba(154,76,47,.25),rgba(197,122,69,.15)),url('assets/gallery-4.jpg') center/cover no-repeat}
+      .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+      .review{border:1px solid #1f1f1f;background:#121212;border-radius:12px;padding:16px}
+      .review b{color:var(--cream)}
+      .map{width:100%;height:360px;border:1px solid #1f1f1f;border-radius:14px;overflow:hidden}
+      .hours{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;color:var(--muted)}
+      .hours div{display:flex;justify-content:space-between;border:1px solid #1f1f1f;border-radius:10px;padding:12px;background:#121212}
+      .contact{display:grid;grid-template-columns:1fr .8fr;gap:20px}
+      form{display:grid;gap:12px}
+      input,select,textarea{
+        background:#121212;border:1px solid #2a2a2a;border-radius:10px;padding:12px 14px;color:#f3f0e7;font-size:15px;
+      }
+      input::placeholder,textarea::placeholder{color:#8d806b}
+      footer{border-top:1px solid #1a1a1a;background:#0d0d0d;padding:26px 0;color:var(--muted)}
+      .social{display:flex;gap:12px}
+      .cta-sticky{
+        position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:60;
+        display:flex;gap:10px;flex-wrap:wrap;background:rgba(17,17,17,.92);backdrop-filter:saturate(140%) blur(8px);
+        border:1px solid #1f1f1f;border-radius:999px;padding:10px 12px;
+      }
+      @media (max-width:990px){
+        .hero-wrap{grid-template-columns:1fr}
+        .grid{grid-template-columns:1fr}
+        .gallery{grid-template-columns:repeat(2,1fr)}
+        .reviews{grid-template-columns:1fr}
+        .contact{grid-template-columns:1fr}
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container topbar">
+        <div class="brand">
+          <img src="./image.png" alt="Logo Barbearia Antes & Depois" loading="eager">
+          <div class="name">Barbearia Antes & Depois</div>
+        </div>
+        <nav>
+          <a href="#servicos">Serviços</a>
+          <a href="#diferenciais">Diferenciais</a>
+          <a href="#depoimentos">Depoimentos</a>
+          <a href="#contato" class="pill">Agendar</a>
+          <a href="tel:+550000000000" class="pill">Ligar</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="container hero-wrap">
+        <div class="hero-card">
+          <span class="pill">Premium • Masculino • Clássico & Moderno</span>
+          <h1>Antes & Depois que impressiona</h1>
+          <p>Experiência completa de barbearia, com técnicas tradicionais, produtos de alta performance e acabamento impecável. Atendimento sob medida para cada cliente.</p>
+          <div class="stats">
+            <div class="stat"><b>15+</b><span>Anos de experiência</span></div>
+            <div class="stat"><b>4.9★</b><span>Avaliação média</span></div>
+            <div class="stat"><b>1000+</b><span>Clientes satisfeitos</span></div>
+          </div>
+          <div class="cta-row">
+            <a id="cta-whatsapp-hero" href="https://wa.me/5500000000000?text=Quero%20agendar%20um%20hor%C3%A1rio" class="btn">Agendar no WhatsApp</a>
+            <a href="#servicos" class="btn secondary">Ver serviços</a>
+          </div>
+        </div>
+        <div class="showcase">
+          <img src="./image.png" alt="Identidade visual da barbearia" loading="lazy">
+          <div class="badge">Estilo clássico com atitude moderna</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos" class="section">
+      <div class="container">
+        <h2>Serviços</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Corte Tradicional<h3>
+            <div class="price"><span class="tag">R$ 25</span> acabamento de precisão</div>
+            <div class="list">
+              <div>Máquina + tesoura</div>
+              <div>Finalização profissional</div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Barba Tradicional</h3>
+            <div class="price"><span class="tag">R$ 15</span> navalha e toalha quente</div>
+            <div class="list">
+              <div>Desenho personalizado</div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Pacote Completo</h3>
+            <div class="price"><span class="tag">R$ 35</span> corte + barba</div>
+            <div class="list">
+              <div>Corte completo no detalhe</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="diferenciais" class="section">
+      <div class="container">
+        <h2>Diferenciais</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Atendimento exclusivo</h3>
+            <div class="list">
+              <div>Horários pontuais</div>
+              <div>Ambiente reservado</div>
+              <div>Serviço sob medida</div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Produtos de alta performance</h3>
+            <div class="list">
+              <div>Óleos e balms premium</div>
+              <div>Higiene e segurança</div>
+              <div>Resultados consistentes</div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Tradição com técnica</h3>
+            <div class="list">
+              <div>Navalha e acabamento</div>
+              <div>Clássico ou moderno</div>
+              <div>Assinatura Antes & Depois</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Antes & Depois</h2>
+        <div class="gallery">
+          <div class="shot" aria-label="Antes e depois 1"></div>
+          <div class="shot" aria-label="Antes e depois 2"></div>
+          <div class="shot" aria-label="Antes e depois 3"></div>
+          <div class="shot" aria-label="Antes e depois 4"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="depoimentos" class="section">
+      <div class="container">
+        <h2>Depoimentos</h2>
+        <div class="reviews">
+          <div class="review"><b>Excelente atendimento</b><div>Corte impecável e atenção aos detalhes. Recomendo.</div></div>
+          <div class="review"><b>Experiência premium</b><div>Ambiente top e serviço de alto padrão. Voltarei sempre.</div></div>
+          <div class="review"><b>Resultado perfeito</b><div>Barba alinhada e acabamento de outro nível.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Localização</h2>
+        <div class="map">
+          <iframe title="Mapa da barbearia" width="100%" height="100%" style="border:0"
+                  loading="lazy" allowfullscreen
+                  referrerpolicy="no-referrer-when-downgrade"
+                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d19623.411947013166!2d-40.53817606255965!3d-9.379696615286417!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x77370a464bfd50b%3A0x40edfb6425964507!2sBARBEARIA%20ANTES%20%26%20DEPOIS!5e0!3m2!1spt-BR!2sbr!4v1769038201256!5m2!1spt-BR!2sbr">
+          </iframe>
+        </div>
+        <div class="hours" style="margin-top:14px">
+          <div><span>Seg–Sex</span><span>9h–18h</span></div>
+          <div><span>Sábado</span><span>9h–18h</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" class="section">
+      <div class="container contact">
+        <div>
+          <h2>Agende seu horário</h2>
+          <form id="form-agenda">
+            <input id="nome" name="nome" type="text" placeholder="Seu nome" required>
+            <input id="telefone" name="telefone" type="tel" placeholder="Telefone/WhatsApp" required>
+            <select id="servico" name="servico" required>
+              <option value="" disabled selected>Selecione o serviço</option>
+              <option>Corte Premium</option>
+              <option>Barba Tradicional</option>
+              <option>Pacote Executivo</option>
+            </select>
+            <input id="data" name="data" type="date" required>
+            <textarea id="obs" name="obs" rows="4" placeholder="Observações"></textarea>
+            <button class="btn" type="submit">Agendar no WhatsApp</button>
+            <div class="pill">Atendimento por ordem de agendamento</div>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Contato direto</h3>
+          <div class="list">
+            <div>WhatsApp: <a id="wa-direct" href="https://wa.me/5500000000000">+55 (00) 00000-0000</a></div>
+            <div>Telefone: <a href="tel:+550000000000">+55 (00) 00000-0000</a></div>
+            <div>E-mail: <a href="mailto:contato@barbearia.com">contato@barbearia.com</a></div>
+          </div>
+          <div class="cta-row" style="margin-top:10px">
+            <a id="cta-whatsapp-contato" class="btn" href="https://wa.me/5500000000000?text=Quero%20agendar">Enviar mensagem</a>
+            <a class="btn secondary" href="#servicos">Ver tabela de serviços</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:18px">
+        <div class="brand">
+          <img src="./image.png" alt="Logo Barbearia Antes & Depois" loading="lazy">
+          <div>Barbearia Antes & Depois</div>
+        </div>
+        <div class="social">
+          <a aria-label="Instagram" href="#"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="#b9a789"/><circle cx="12" cy="12" r="5" stroke="#b9a789"/><circle cx="17.5" cy="6.5" r="1.5" fill="#b9a789"/></svg></a>
+          <a aria-label="WhatsApp" href="https://wa.me/5500000000000"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2a9.5 9.5 0 0 0-8.4 14.2L3 22l5.9-1.5A9.5 9.5 0 1 0 12 2Z" stroke="#b9a789"/><path d="M8.5 9.5c.5 2.5 3 4.5 5 5l1.5-1.5" stroke="#b9a789" stroke-linecap="round"/></svg></a>
+          <a aria-label="Mapa" href="#contato"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Z" stroke="#b9a789"/><circle cx="12" cy="9" r="2.5" stroke="#b9a789"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="cta-sticky">
+      <a class="btn" id="cta-sticky" href="https://wa.me/5500000000000?text=Quero%20agendar%20um%20corte">Agendar agora</a>
+      <a class="btn secondary" href="tel:+550000000000">Ligar</a>
+    </div>
+
+    <script>
+      const WHATSAPP_NUMBER = '5500000000000';
+      const form = document.getElementById('form-agenda');
+      form.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const nome = document.getElementById('nome').value.trim();
+        const tel = document.getElementById('telefone').value.trim();
+        const servico = document.getElementById('servico').value;
+        const data = document.getElementById('data').value;
+        const obs = document.getElementById('obs').value.trim();
+        const msg = `Olá, sou ${nome}. Quero agendar ${servico} em ${data}. Tel: ${tel}. ${obs?('Obs: '+obs):''}`;
+        const url = `https://wa.me/${+5587981018098}?text=${encodeURIComponent(msg)}`;
+        window.location.href = url;
+      });
+      const waLinks = ['cta-whatsapp-hero','wa-direct','cta-whatsapp-contato','cta-sticky'];
+      waLinks.forEach(id=>{
+        const el = document.getElementById(id);
+        if(el) el.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Quero agendar um horário')}`;
+      });
+    </script>
+  </body>
+</html>
